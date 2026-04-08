@@ -2,12 +2,21 @@ import ttkbootstrap as tb
 from ttkbootstrap.widgets.scrolled import ScrolledFrame
 
 PROGRAM_NAME = "UNITY BOARD AUDIO PLAYER"
+tune_names = {
+    1: "London Bridge Is Falling Down",
+    2: "Happy Birthday to you",
+    3: "Baby Shark",
+    4: "We wish you a merry Christmas",
+    5: "Jingle Bells",
+    6: "Mr. Sun!",
+    7: "My heart will go on"
+}
 
 class BuzzerApp:
     def __init__(self, root):
         self.root = root
         self.root.title(PROGRAM_NAME)
-        self.root.geometry("400x600")
+        self.root.geometry("500x600")
 
         # The main frame
         self.main_frame = tb.Frame(self.root, padding=20)
@@ -32,10 +41,12 @@ class BuzzerApp:
         body_frame = ScrolledFrame(self.main_frame, autohide=True, bootstyle="light")
         body_frame.pack(fill="both", expand=True, padx=10, pady=10)
 
-        for i in range(50):
-            item = tb.Frame(body_frame, padding=5, height=100)
+        for i in range(len(tune_names)):
+            item = tb.Frame(body_frame, padding=5, height=100, style="dark")
             item.pack(fill="x", pady=2)
-            tb.Label(item, text=f"Player {i+1} playing!", font=("Segoe UI", 10)).pack(side="left")
+            tb.Label(item, text=f"{tune_names[i+1]}", font=("Segoe UI", 14)).pack(side="left")
+            tb.Button(item, text="stop").pack(side="right", padx=10, pady=10)
+            tb.Button(item, text="play").pack(side="right", padx=10, pady=10)
 
 
 
@@ -49,6 +60,6 @@ class BuzzerApp:
 
 
 if __name__ == "__main__":
-    root = tb.Window(themename="superhero")
+    root = tb.Window(themename="darkly")
     BuzzerApp(root)
     root.mainloop()
